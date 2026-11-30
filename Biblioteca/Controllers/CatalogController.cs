@@ -16,5 +16,19 @@ namespace Biblioteca.Controllers
 
         public IActionResult Index() => View(_books);
 
+        // Rutare pe atribute
+        [HttpGet("Catalog/Details/{id:int}")]
+        [HttpGet("carti/{id:int}")]
+        public IActionResult Details(int id)
+        {
+            var book = _books.FirstOrDefault(b => b.ID == id);
+            if (book is null) return NotFound();
+            return View(book);
+        }
+
+        // Rutare pe atribute
+        [HttpGet("carti/autor/{name}")]
+        public IActionResult ByAuthor(string name) =>
+            View("Index", _books.Where(b => b.Author.Contains(name, StringComparison.OrdinalIgnoreCase)));
     }
 }

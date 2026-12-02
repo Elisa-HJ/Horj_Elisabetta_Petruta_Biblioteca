@@ -19,21 +19,38 @@ public class BooksController : Controller
 
     // GET: Books
     public async Task<IActionResult> Index(string? sortOrder, string? currentFilter,
-        string? searchString, int? pageNumber)
+        string? searchString, int? genreId, int? pageNumber)
     {
         ViewData["CurrentSort"] = sortOrder;
         ViewData["TitleSortParm"] = sortOrder == "title" ? "title_desc" : "title";
         ViewData["AuthorSortParm"] = sortOrder == "author" ? "author_desc" : "author";
         ViewData["PriceSortParm"] = sortOrder == "price" ? "price_desc" : "price";
 
-        if (searchString != null) pageNumber = 1;
-        else searchString = currentFilter;
+        if (searchString != null)
+        {
+            pageNumber = 1;
+        }
+        else
+        {
+            searchString = currentFilter;
+        }
+
         ViewData["CurrentFilter"] = searchString;
+        ViewData["CurrentGenre"] = genreId;
+        ViewData["Genres"] = new SelectList(_context.Genre.OrderBy(g => g.Name), "ID", "Name", genreId);
 
         var books = _context.Book.AsQueryable();
 
         if (!string.IsNullOrEmpty(searchString))
+        {
             books = books.Where(b => b.Title.Contains(searchString));
+        }
+
+        // [V3] A0: Filtru după gen (listă)
+        if (genreId.HasValue)
+        {
+            books = books.Where(b => b.GenreID == genreId.Value);
+        }
 
         books = sortOrder switch
         {

@@ -52,7 +52,7 @@ public class BooksController : Controller
         return View(await PaginatedList<BookListItem>.CreateAsync(rows, pageNumber ?? 1, pageSize));
     }
 
-    // GET: BOOKS/Details/5
+    // GET: Books/Details/5
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -61,7 +61,12 @@ public class BooksController : Controller
         }
 
         var book = await _context.Book
+            .Include(b => b.Author)
+            .Include(b => b.Genre)
+            .Include(b => b.Orders).ThenInclude(o => o.Customer)
+            .AsNoTracking()
             .FirstOrDefaultAsync(m => m.ID == id);
+
         if (book == null)
         {
             return NotFound();

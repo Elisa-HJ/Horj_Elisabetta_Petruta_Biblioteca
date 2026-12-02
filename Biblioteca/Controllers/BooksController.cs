@@ -77,6 +77,8 @@ public class BooksController : Controller
     // GET: BOOKS/Create
     public IActionResult Create()
     {
+        ViewData["AuthorID"] = new SelectList(_context.Author.OrderBy(a => a.LastName), "ID", "FullName");
+        ViewData["GenreID"] = new SelectList(_context.Genre.OrderBy(g => g.Name), "ID", "Name");
         return View();
     }
 
@@ -93,6 +95,8 @@ public class BooksController : Controller
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+        ViewData["AuthorID"] = new SelectList(_context.Author.OrderBy(a => a.LastName), "ID", "FullName");
+        ViewData["GenreID"] = new SelectList(_context.Genre.OrderBy(g => g.Name), "ID", "Name");
         return View(book);
     }
 
@@ -177,8 +181,8 @@ public class BooksController : Controller
             GenreID = book.GenreID
         };
 
-        ViewData["AuthorID"] = new SelectList(_context.Author, "ID", "FullName", vm.AuthorID);
-        ViewData["GenreID"] = new SelectList(_context.Genre, "ID", "Name", vm.GenreID);
+        ViewData["AuthorID"] = new SelectList(_context.Author.OrderBy(a => a.LastName), "ID", "FullName");
+        ViewData["GenreID"] = new SelectList(_context.Genre.OrderBy(g => g.Name), "ID", "Name");
         return View(vm);
     }
 
@@ -191,8 +195,8 @@ public class BooksController : Controller
 
         if (!ModelState.IsValid)
         {
-            ViewData["AuthorID"] = new SelectList(_context.Author, "ID", "FullName", vm.AuthorID);
-            ViewData["GenreID"] = new SelectList(_context.Genre, "ID", "Name", vm.GenreID);
+            ViewData["AuthorID"] = new SelectList(_context.Author.OrderBy(a => a.LastName), "ID", "FullName");
+            ViewData["GenreID"] = new SelectList(_context.Genre.OrderBy(g => g.Name), "ID", "Name");
             return View(vm);
         }
 

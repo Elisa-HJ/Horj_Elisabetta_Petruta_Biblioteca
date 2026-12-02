@@ -39,7 +39,7 @@
 
             <div class="form-group">
                 <label asp-for="AuthorID" class="control-label"></label>
-                <input asp-for="AuthorID" class="form-control" />
+                <select asp-for="AuthorID" class="form-control" asp-items="ViewBag.AuthorID"></select>
                 <span asp-validation-for="AuthorID" class="text-danger"></span>
             </div>
 
@@ -51,7 +51,7 @@
 
             <div class="form-group">
                 <label asp-for="GenreID" class="control-label"></label>
-                <input asp-for="GenreID" class="form-control" />
+                <select asp-for="GenreID" class="form-control" asp-items="ViewBag.GenreID"></select>
                 <span asp-validation-for="GenreID" class="text-danger"></span>
             </div>
 

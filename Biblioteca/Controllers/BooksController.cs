@@ -17,42 +17,34 @@ public class BooksController : Controller
         _logger = logger;
     }
 
-    // GET: BOOKS
-    public async Task<IActionResult> Index()
+    // GET: Books
+    public async Task<IActionResult> Index(string? sortOrder, string? searchString)
     {
-        var sw = Stopwatch.StartNew();
+        ViewData["TitleSortParm"] = sortOrder == "title" ? "title_desc" : "title";
+        ViewData["PriceSortParm"] = sortOrder == "price" ? "price_desc" : "price";
+        ViewData["CurrentFilter"] = searchString;
 
-        // ---------- A · fără Include ----------
-        //var books = await _context.Book.ToListAsync();
-        //var rows = books.Select(b => new BookRow(b.Title,
-        //        b.Author?.LastName ?? "(gol)", b.Orders.Count)).ToList();
+        var books = _context.Book.AsQueryable();
 
-        // ---------- B · eager loading ----------
-        //var books = await _context.Book
-        //    .Include(b => b.Author).Include(b => b.Orders)
-        //    .ToListAsync();
-        //var rows = books.Select(b => new BookRow(b.Title,
-        //       b.Author?.LastName ?? "(gol)", b.Orders.Count)).ToList();
+        if (!string.IsNullOrEmpty(searchString))
+            books = books.Where(b => b.Title.Contains(searchString));
 
-        // ---------- C · încărcare explicită în buclă ----------
-        //var books = await _context.Book.ToListAsync();
-        //foreach (var b in books)
-        //{
-        //    var e = _context.Entry(b);
-        //    await e.Reference(x => x.Author).LoadAsync();
-        //    await e.Collection(x => x.Orders).LoadAsync();
-        //}
-        //var rows = books.Select(b => new BookRow(b.Title,
-        //        b.Author?.LastName ?? "(gol)", b.Orders.Count)).ToList();
+        books = sortOrder switch
+        {
+            "title" => books.OrderBy(b => b.Title),
+            "title_desc" => books.OrderByDescending(b => b.Title),
+            "price" => books.OrderBy(b => b.Price),
+            "price_desc" => books.OrderByDescending(b => b.Price),
+            _ => books.OrderByDescending(b => b.Year) // [V2] B0: an, descrescător
+        };
 
-        // ---------- D · proiecție ----------
-        var rows = await _context.Book
-            .Select(b => new BookRow(b.Title,
-                b.Author!.FirstName + " " + b.Author.LastName,
-                b.Orders.Count))
+        var rows = await books
+            .Select(b => new BookListItem(b.ID, b.Title,
+                b.Author != null ? b.Author.FirstName + " " + b.Author.LastName : "",
+                b.Genre != null ? b.Genre.Name : "",
+                b.Price, b.Orders.Count))
             .ToListAsync();
 
-        _logger.LogInformation("Index: {Ms} ms", sw.ElapsedMilliseconds);
         return View(rows);
     }
 

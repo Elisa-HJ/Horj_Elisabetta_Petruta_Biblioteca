@@ -1,14 +1,14 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Biblioteca.Models;   // TODO: înlocuiți cu namespace-ul proiectului vostru
+using Biblioteca.Models;   
 
 namespace Biblioteca.Data;
 
-// Date de pornire pentru Întâlnirea 2 
+
 public static class LibrarySeed
 {
     public static void Seed(LibraryContext context)
     {
-        if (context.Book.Any()) return;   // baza de date are deja date
+        if (context.Book.Any()) return;   
 
         var genres = new Dictionary<string, Genre>();
         foreach (var name in new[] { "Clasic universal", "Fantasy", "Istorie și eseu", "Nuvelă", "Poezie", "Polițist", "Programare", "Roman românesc", "SF" })

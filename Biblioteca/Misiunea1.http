@@ -67,3 +67,12 @@ POST {{host}}/api/v2/books/3/pitch
 
 ### Misiunea 3 - Ask
 GET {{host}}/api/v2/ask?q=Ce%20cărți%20de%20Liviu%20Rebreanu%20aveți%20în%20bibliotecă%20și%20sunt%20disponibile?
+
+### Misiunea 3 - Î5
+GET {{host}}/api/v2/readers/5/recommendations
+
+###
+GET {{host}}/api/v2/readers/5/recommendations?top=3
+
+###
+GET {{host}}/api/v2/readers/999/recommendations

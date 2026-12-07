@@ -34,7 +34,12 @@ builder.Services.AddPredictionEnginePool<BookText, GenrePrediction>()
 
 builder.Services.AddScoped<RecommenderTrainer>();
 
+builder.Services.AddGrpc();
+builder.Services.AddScoped<RecommendationService>();
+
 var app = builder.Build();
+
+app.MapGrpcService<RecommenderGrpcService>();
 
 app.MapLibraryApi();
 

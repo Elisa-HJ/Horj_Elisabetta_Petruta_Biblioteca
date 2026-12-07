@@ -1,7 +1,6 @@
 ﻿using Microsoft.ML;
 using Microsoft.ML.Data;
 using Microsoft.ML.Trainers;
-using Biblioteca.Services;
 
 var ml = new MLContext(seed: 1);
 IDataView data = ml.Data.LoadFromTextFile<BookRating>(

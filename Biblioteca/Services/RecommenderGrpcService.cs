@@ -96,4 +96,18 @@ public class RecommenderGrpcService(
               : r.Score >= 4.0f ? "Foarte recomandată"
               : r.Score >= 3.0f ? "Recomandată" : "Neutră"
     };
+
+    // *PROIECT*
+    public override async Task<ImportSummary> ImportBooks(
+    IAsyncStreamReader<CatalogBookItem> requestStream, ServerCallContext context)
+    {
+        int count = 0;
+        long totalBytes = 0;
+        await foreach (var item in requestStream.ReadAllAsync(context.CancellationToken))
+        {
+            count++;
+            totalBytes += item.CalculateSize();
+        }
+        return new ImportSummary { Count = count, TotalProtoBytes = totalBytes };
+    }
 }

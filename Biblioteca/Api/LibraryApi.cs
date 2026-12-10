@@ -15,6 +15,11 @@ public record NewBookDto(
 
 public record PriceDto([Range(1.0, 10000.0)] decimal Price);
 
+// *PROIECT*
+public record CatalogBookDto(
+    string Title, string AuthorFirstName, string AuthorLastName,
+    string Genre, double Price, int Year, string Description);
+
 public static class LibraryApi
 {
     public static void MapLibraryApi(this WebApplication app)
@@ -78,6 +83,12 @@ public static class LibraryApi
             db.Book.Remove(book);
             await db.SaveChangesAsync();
             return Results.NoContent();
+        });
+
+        // *PROIECT*
+        books.MapPost("/import-benchmark", (List<CatalogBookDto> list) =>
+        {
+            return Results.Ok(new { count = list.Count });
         });
     }
 }
